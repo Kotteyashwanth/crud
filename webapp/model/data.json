@@ -1,0 +1,22 @@
+{
+  "employees": [
+    {
+      "id": "101",
+      "name": "Yashwanth",
+      "role": "SAP UI5 Developer",
+      "location": "Hyderabad"
+    },
+    {
+      "id": "102",
+      "name": "Rahul",
+      "role": "Frontend Developer",
+      "location": "Bangalore"
+    },
+    {
+      "id": "103",
+      "name": "Priya",
+      "role": "Backend Developer",
+      "location": "Chennai"
+    }
+  ]
+}

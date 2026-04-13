@@ -1,0 +1,125 @@
+<mvc:View
+    controllerName="project3.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page title="Employee Dashboard">
+
+        <content>
+
+            <VBox>
+
+                <Breadcrumbs 
+    currentLocationText="{/currentPage}" 
+    class="sapUiSmallMargin">
+
+    <links>
+        <Link text="Home" press="onHomePress"/>
+        <Link text="Developers" press="onDevelopersPress"/>
+    </links>
+
+</Breadcrumbs>
+                <!-- ✅ Added ID -->
+                <IconTabBar id="iconTabBar" select="onTabSelect">
+
+                    <items>
+
+                        <!-- EMPLOYEES TAB -->
+                        <IconTabFilter key="emp" text="Employees" icon="sap-icon://employee">
+
+                            <VBox class="sapUiSmallMargin">
+
+                                <Panel headerText="Employee Form" expandable="true" expanded="true">
+
+                                    <VBox class="sapUiSmallMargin">
+
+                                        <Input placeholder="ID" value="{/newEmployee/id}" />
+                                        <Input placeholder="Name" value="{/newEmployee/name}" />
+                                        <Input placeholder="Role" value="{/newEmployee/role}" />
+                                        <Input placeholder="Location" value="{/newEmployee/location}" />
+
+                                        <HBox class="sapUiSmallMarginTop" justifyContent="SpaceBetween">
+
+                                            <Button text="Add" type="Accept" press="onAdd"/>
+                                            <Button text="Read" press="onRead"/>
+                                            <Button text="Update" type="Emphasized" press="onUpdate"/>
+                                            <Button text="Delete" type="Reject" press="onDelete"/>
+
+                                        </HBox>
+
+                                    </VBox>
+
+                                </Panel>
+
+                                <Table
+                                    id="empTable"
+                                    mode="SingleSelectLeft"
+                                    items="{employeeModel>/employees}"
+                                    selectionChange="onSelect"
+                                    class="sapUiSmallMarginTop">
+
+                                    <columns>
+                                        <Column><Text text="ID"/></Column>
+                                        <Column><Text text="Name"/></Column>
+                                        <Column><Text text="Role"/></Column>
+                                        <Column><Text text="Location"/></Column>
+                                    </columns>
+
+                                    <items>
+                                        <ColumnListItem>
+                                            <cells>
+                                                <Text text="{employeeModel>id}"/>
+                                                <Text text="{employeeModel>name}"/>
+                                                <Text text="{employeeModel>role}"/>
+                                                <Text text="{employeeModel>location}"/>
+                                            </cells>
+                                        </ColumnListItem>
+                                    </items>
+
+                                </Table>
+
+                            </VBox>
+
+                        </IconTabFilter>
+
+                        <!-- DEVELOPERS TAB -->
+                        <IconTabFilter key="dev" text="Developers" icon="sap-icon://developer-settings">
+
+                            <VBox class="sapUiSmallMargin">
+
+                                <Title text="Developer Projects" level="H2"/>
+
+                                <Table items="{/projects}">
+                                    <columns>
+                                        <Column><Text text="Project ID"/></Column>
+                                        <Column><Text text="Project Name"/></Column>
+                                        <Column><Text text="Technology"/></Column>
+                                    </columns>
+
+                                    <items>
+                                        <ColumnListItem>
+                                            <cells>
+                                                <Text text="{id}"/>
+                                                <Text text="{name}"/>
+                                                <Text text="{tech}"/>
+                                            </cells>
+                                        </ColumnListItem>
+                                    </items>
+
+                                </Table>
+
+                            </VBox>
+
+                        </IconTabFilter>
+
+                    </items>
+
+                </IconTabBar>
+
+            </VBox>
+
+        </content>
+
+    </Page>
+
+</mvc:View>
